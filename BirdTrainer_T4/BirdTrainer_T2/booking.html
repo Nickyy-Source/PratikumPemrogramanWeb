@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - BirdTrainer</title>
+        <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="BirdTrainer">
+            <span>BirdTrainer</span>
+        </a>
+        <div class="menu">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="tentang.html">Tentang Kami</a>
+            <a href="kontak.html">Kontak</a>
+        </div>
+        <a href="booking.html" class="btn-booking">Booking</a>
+    </nav>
+
+    <main class="booking-page">
+        <div class="booking-box">
+            <h1>Booking Penitipan</h1>
+            <p>Isi data berikut untuk mengajukan booking di BirdTrainer.</p>
+            <form id="formBooking">
+                <div class="form-group"><label>Nama</label><input id="namaBooking" type="text" placeholder="Masukkan nama"></div>
+                <div class="form-group"><label>No. WhatsApp</label><input type="text" placeholder="Masukkan nomor WhatsApp"></div>
+                <div class="form-group"><label>Layanan</label>
+                    <select id="pilihanLayanan"><option>Penitipan Harian</option><option>Penitipan Mingguan</option><option>Perawatan Khusus</option></select>
+                </div>
+                <div class="form-group"><label>Catatan</label><textarea placeholder="Tulis kebutuhan burungmu"></textarea></div>
+                <button type="submit">Kirim Booking</button>
+                <p id="statusBooking" aria-live="polite"></p>
+            </form>
+        </div>
+    </main>
+<script>
+    // Popup Box 1 (Prompt): meminta nama pengguna saat halaman booking dibuka.
+    window.addEventListener("load", function () {
+        const nama = prompt("Selamat datang di BirdTrainer! Masukkan nama Anda:", "");
+        if (nama !== null && nama.trim() !== "") {
+            document.getElementById("namaBooking").value = nama.trim();
+        }
+    });
+
+    // Event change: menampilkan layanan yang dipilih pengguna.
+    document.getElementById("pilihanLayanan").addEventListener("change", function () {
+        document.getElementById("statusBooking").textContent =
+            "Layanan yang dipilih: " + this.value;
+    });
+
+    // Event submit dan Popup Box 2 (Confirm): meminta konfirmasi sebelum pengajuan.
+    document.getElementById("formBooking").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const nama = document.getElementById("namaBooking").value.trim();
+        const layanan = document.getElementById("pilihanLayanan").value;
+
+        if (nama === "") {
+            document.getElementById("statusBooking").textContent = "Nama harus diisi terlebih dahulu.";
+            return;
+        }
+
+        const setuju = confirm("Konfirmasi booking atas nama " + nama +
+            " untuk layanan " + layanan + "?");
+        if (setuju) {
+            document.getElementById("statusBooking").textContent =
+                "Pengajuan booking berhasil dikonfirmasi (simulasi).";
+        } else {
+            document.getElementById("statusBooking").textContent =
+                "Booking belum dikonfirmasi. Silakan periksa kembali data Anda.";
+        }
+    });
+</script>
+</body>
+</html>
